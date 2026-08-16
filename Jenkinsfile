@@ -8,11 +8,11 @@ pipeline {
       }
     stages {
 
-        stage('Resolve Maven Dependencies') {
-            steps {
-                sh './mvnw dependency:resolve'
-            }
-        }
+        // stage('Resolve Maven Dependencies') {
+        //     steps {
+        //         sh './mvnw dependency:resolve'
+        //     }
+        // }
 
         stage('Trivy FS Scan') {
             steps {
