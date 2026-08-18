@@ -49,5 +49,12 @@ pipeline {
                 sh 'trivy image --exit-code 1 --severity HIGH,CRITICAL "$IMAGE_REPO:$BUILD_NUMBER"'
             }
         }
+
+        stage('Push to ECR') {
+            steps {
+                sh 'docker push "$IMAGE_REPO:$BUILD_NUMBER"'
+                sh 'docker push "$IMAGE_REPO:latest"'
+            }
+        }
     }
 }
