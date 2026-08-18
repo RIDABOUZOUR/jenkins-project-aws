@@ -5,14 +5,9 @@ pipeline {
     }
     environment {
         SONAR_IP = '172.31.15.133'
+        ECR_REGISTRY = '074770435138.dkr.ecr.eu-west-3.amazonaws.com'
       }
     stages {
-
-        // stage('Resolve Maven Dependencies') {
-        //     steps {
-        //         sh './mvnw dependency:resolve'
-        //     }
-        // }
 
         stage('Trivy FS Scan') {
             steps {
@@ -29,6 +24,11 @@ pipeline {
                     -Dsonar.token="${SONAR_TOKEN}" \
                     -Dsonar.qualitygate.wait=true'
                 }
+            }
+        }
+        stage('ECR Login') {
+            steps {
+                sh 'aws ecr get-login-password --region eu-west-3 | docker login --username AWS --password-stdin $ECR_REGISTRY'
             }
         }
     }
