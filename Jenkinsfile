@@ -7,6 +7,11 @@ pipeline {
         SONAR_IP = '172.31.15.133'
         ECR_REGISTRY = '074770435138.dkr.ecr.eu-west-3.amazonaws.com'
       }
+
+    options{
+        buildDiscarder(logrotator(numToKeepStr:'10'))
+    }
+
     stages {
 
         stage('Trivy FS Scan') {
