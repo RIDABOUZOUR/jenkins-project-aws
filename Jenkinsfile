@@ -6,6 +6,7 @@ pipeline {
     environment {
         SONAR_IP = '172.31.15.133'
         ECR_REGISTRY = '074770435138.dkr.ecr.eu-west-3.amazonaws.com'
+        IMAGE_REPO = "${ECR_REGISTRY}/jenkins-project-aws"
       }
 
     options {
@@ -34,6 +35,12 @@ pipeline {
         stage('ECR Login') {
             steps {
                 sh 'aws ecr get-login-password --region eu-west-3 | docker login --username AWS --password-stdin $ECR_REGISTRY'
+            }
+        }
+
+        stage('Build Image') {
+            steps {
+                sh 'export DOCKER_BUILDKIT=0 && docker build --platform linux/amd64 -t "$IMAGE_REPO:$BUILD_NUMBER" -t "$IMAGE_REPO:latest" .'
             }
         }
     }
