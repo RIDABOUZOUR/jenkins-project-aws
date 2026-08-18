@@ -8,8 +8,8 @@ pipeline {
         ECR_REGISTRY = '074770435138.dkr.ecr.eu-west-3.amazonaws.com'
       }
 
-    options{
-        buildDiscarder(logrotator(numToKeepStr:'10'))
+    options {
+        buildDiscarder(logRotator(numToKeepStr: '10'))
     }
 
     stages {
